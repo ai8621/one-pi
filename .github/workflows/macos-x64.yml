@@ -57,7 +57,7 @@ jobs:
           file target/release/pi-desktop-host-core | grep -q x86_64
           pnpm --filter @pi-desktop/desktop exec electron-vite build
           # Ad-hoc signature only. No Apple Developer ID is configured.
-          pnpm --filter @pi-desktop/desktop exec electron-builder -- --mac --x64 --publish never -c.mac.identity=-
+          pnpm --filter @pi-desktop/desktop exec electron-builder -- --mac --x64 --publish never
 
       - name: Verify Intel bundle
         run: |
