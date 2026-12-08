@@ -52,8 +52,8 @@ test("Windows runtime registers the canonical native application identity", () =
 });
 
 test("Windows packages pin PI-Desktop executable and shortcut names", () => {
-  assert.equal(packageJson.build.win.executableName, "PI-Desktop");
-  assert.equal(packageJson.build.nsis.shortcutName, "PI-Desktop");
+  assert.equal(packageJson.build.win.executableName, "One-Pi");
+  assert.equal(packageJson.build.nsis.shortcutName, "One-Pi");
 });
 
 test("Windows packages and windows use the canonical PI-Desktop icon", () => {
@@ -76,7 +76,7 @@ test("Windows packages and windows use the canonical PI-Desktop icon", () => {
 });
 
 test("Linux packages align the desktop entry with the Wayland app identity", () => {
-  assert.equal(packageJson.desktopName, "pi-desktop.desktop");
+  assert.equal(packageJson.desktopName, "one-pi.desktop");
   assert.equal(packageJson.build.linux.syncDesktopName, true);
 });
 
@@ -226,8 +226,8 @@ test(
         ),
         "macOS-tray-icon",
       );
-      assert.match(plist, /<string>PI-Desktop<\/string>/);
-      assert.match(plist, /<string>net\.aiuo\.pi-desktop\.dev<\/string>/);
+      assert.match(plist, /<string>One-Pi<\/string>/);
+      assert.match(plist, /<string>net\.aiuo\.one-pi\.dev<\/string>/);
       assert.equal(prepareMacDevelopmentBundle(options), brandedExecutable);
 
       await writeFile(trayIconMacPath, "updated-macOS-tray-icon");

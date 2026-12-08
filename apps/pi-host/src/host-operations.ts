@@ -369,7 +369,7 @@ export function createHostOperations(
     workspaceFiles: createWorkspaceFiles(),
     workspacePluginFiles: createWorkspacePluginFiles({
       browseRoot: deps.browseRoot ?? homedir(),
-      protectedPaths: [deps.dataDir ?? join(homedir(), ".pi-desktop")],
+      protectedPaths: [deps.dataDir ?? join(homedir(), ".one-pi")],
       isRegisteredRoot: async (root) => {
         const host = requireHost(deps.getHost);
         const result = await host

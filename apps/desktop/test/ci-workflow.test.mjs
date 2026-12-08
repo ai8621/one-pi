@@ -17,11 +17,11 @@ const [
   releaseMacScriptSource,
   releaseAsarScriptSource,
 ] = await Promise.all([
-  read("../../../.github/workflows/ci.yml"),
-  read("../../../.github/workflows/release.yml"),
+  read("../../../.github/workflows-upstream/ci.yml"),
+  read("../../../.github/workflows-upstream/release.yml"),
   read("../package.json"),
-  read("../../../.github/workflows/linux-package.yml"),
-  read("../../../.github/workflows/mirror-to-cnb.yml"),
+  read("../../../.github/workflows-upstream/linux-package.yml"),
+  read("../../../.github/workflows-upstream/mirror-to-cnb.yml"),
   read("../../../packages/agent-runtime/package.json"),
   read("../../../packages/i18n/package.json"),
   read("../../../packages/plugin-sdk/package.json"),
@@ -211,8 +211,8 @@ test("the Linux package config lets the workflow choose the architecture", () =>
     /-linux-\$\{arch\}\.\$\{ext\}$/,
     "the AppImage name carries its architecture",
   );
-  assert.equal(build.deb.artifactName, "pi-desktop_${version}_${arch}.${ext}");
-  assert.equal(build.rpm.artifactName, "pi-desktop-${version}-${arch}.${ext}");
+  assert.equal(build.deb.artifactName, "one-pi_${version}_${arch}.${ext}");
+  assert.equal(build.rpm.artifactName, "one-pi-${version}-${arch}.${ext}");
 });
 
 test("release matrix packages both native macOS architectures", () => {
@@ -230,12 +230,12 @@ test("release matrix packages both native macOS architectures", () => {
   );
   assert.equal(
     JSON.parse(desktopPackageSource).build.mac.artifactName,
-    "PI-Desktop-${version}-${arch}-mac.${ext}",
+    "One-Pi-${version}-${arch}-mac.${ext}",
     "macOS ZIP names include the target architecture",
   );
   assert.equal(
     JSON.parse(desktopPackageSource).build.dmg.artifactName,
-    "PI-Desktop-${version}-${arch}.${ext}",
+    "One-Pi-${version}-${arch}.${ext}",
     "macOS DMG names include the target architecture",
   );
   assert.match(

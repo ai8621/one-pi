@@ -1,9 +1,9 @@
 {
   "name": "@pi-desktop/desktop",
   "version": "0.25.0-beta.2",
-  "desktopName": "pi-desktop.desktop",
+  "desktopName": "one-pi.desktop",
   "private": true,
-  "description": "PI-Desktop Electron application",
+  "description": "One-Pi Electron application (PI-Desktop fork)",
   "homepage": "https://github.com/vastsa/PI-Desktop",
   "author": {
     "name": "vastsa",
@@ -83,16 +83,16 @@
     "zustand": "^5.0.15"
   },
   "build": {
-    "appId": "net.aiuo.pi-desktop",
-    "productName": "PI-Desktop",
+    "appId": "net.aiuo.one-pi",
+    "productName": "One-Pi",
     "directories": {
       "output": "release"
     },
     "publish": [
       {
         "provider": "github",
-        "owner": "vastsa",
-        "repo": "PI-Desktop"
+        "owner": "key",
+        "repo": "one-pi"
       }
     ],
     "extraMetadata": {
@@ -153,7 +153,7 @@
       }
     ],
     "mac": {
-      "artifactName": "PI-Desktop-${version}-${arch}-mac.${ext}",
+      "artifactName": "One-Pi-${version}-${arch}-mac.${ext}",
       "target": [
         {
           "target": "dmg"
@@ -188,7 +188,7 @@
       ]
     },
     "dmg": {
-      "artifactName": "PI-Desktop-${version}-${arch}.${ext}",
+      "artifactName": "One-Pi-${version}-${arch}.${ext}",
       "background": "build/dmg-background.png",
       "icon": "build/icon.icns",
       "window": {
@@ -211,8 +211,8 @@
       ]
     },
     "win": {
-      "executableName": "PI-Desktop",
-      "artifactName": "PI-Desktop-Portable-${version}.${ext}",
+      "executableName": "One-Pi",
+      "artifactName": "One-Pi-Portable-${version}.${ext}",
       "target": [
         {
           "target": "nsis",
@@ -252,28 +252,28 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "PI-Desktop",
-      "artifactName": "PI-Desktop-Setup-${version}.${ext}"
+      "shortcutName": "One-Pi",
+      "artifactName": "One-Pi-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "PI-Desktop-Portable-${version}.${ext}"
+      "artifactName": "One-Pi-Portable-${version}.${ext}"
     },
     "deb": {
-      "packageName": "pi-desktop",
-      "artifactName": "pi-desktop_${version}_${arch}.${ext}"
+      "packageName": "one-pi",
+      "artifactName": "one-pi_${version}_${arch}.${ext}"
     },
     "rpm": {
-      "packageName": "pi-desktop",
-      "artifactName": "pi-desktop-${version}-${arch}.${ext}",
+      "packageName": "one-pi",
+      "artifactName": "one-pi-${version}-${arch}.${ext}",
       "fpm": [
         "--rpm-rpmbuild-define",
         "_build_id_links none"
       ]
     },
     "linux": {
-      "executableName": "pi-desktop",
+      "executableName": "one-pi",
       "syncDesktopName": true,
-      "artifactName": "PI-Desktop-${version}-linux-${arch}.${ext}",
+      "artifactName": "One-Pi-${version}-linux-${arch}.${ext}",
       "target": [
         {
           "target": "AppImage"
