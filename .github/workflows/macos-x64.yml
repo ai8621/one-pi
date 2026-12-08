@@ -46,13 +46,16 @@ jobs:
           set -euo pipefail
           echo "runner $(uname -m)"
           pnpm install --frozen-lockfile
+          # electron@43.6.0 has no hasInstallScript in the lockfile, so pnpm
+          # never downloads the binary. electron-vite then reports it uninstalled.
+          node -e "const p=require('path');const {execFileSync}=require('child_process');const d=p.dirname(require.resolve('electron/package.json',{paths:['apps/desktop']}));execFileSync(process.execPath,[p.join(d,'install.js')],{stdio:'inherit'})"
           pnpm --filter "@pi-desktop/desktop^..." --fail-if-no-match build
           pnpm --filter @pi-desktop/desktop run bundle:runtime
           cargo build --release --locked --target x86_64-apple-darwin -p host-core
           mkdir -p target/release
           cp target/x86_64-apple-darwin/release/pi-desktop-host-core target/release/pi-desktop-host-core
           file target/release/pi-desktop-host-core | grep -q x86_64
-          pnpm --filter @pi-desktop/desktop exec electron-vite -- build
+          pnpm --filter @pi-desktop/desktop exec electron-vite build
           # Ad-hoc signature only. No Apple Developer ID is configured.
           pnpm --filter @pi-desktop/desktop exec electron-builder -- --mac --x64 --publish never -c.mac.identity=-
 

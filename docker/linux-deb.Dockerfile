@@ -32,10 +32,11 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     --mount=type=cache,target=/root/.cache/electron-builder \
     node scripts/check-one-pi-identity.mjs \
     && pnpm install --frozen-lockfile \
+    && node -e "const p=require('path');const {execFileSync}=require('child_process');const d=p.dirname(require.resolve('electron/package.json',{paths:['/src/apps/desktop']}));execFileSync(process.execPath,[p.join(d,'install.js')],{stdio:'inherit'})" \
     && cargo build --release --locked -p host-core \
     && pnpm --filter "@pi-desktop/desktop^..." --fail-if-no-match build \
     && pnpm --filter @pi-desktop/desktop run bundle:runtime \
-    && pnpm --filter @pi-desktop/desktop exec electron-vite -- build \
+    && pnpm --filter @pi-desktop/desktop exec electron-vite build \
     && pnpm --filter @pi-desktop/desktop exec electron-builder -- --linux deb --x64 --publish never \
     && mkdir -p /out \
     && cp apps/desktop/release/one-pi_*_amd64.deb /out/ \
