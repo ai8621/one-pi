@@ -13,72 +13,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Toolchain
-        run: |
-          set -euo pipefail
-          if command -v sudo >/dev/null 2>&1 && [ "$(id -u)" -ne 0 ]; then SUDO=sudo; else SUDO=; fi
-          $SUDO apt-get update
-          $SUDO apt-get install -y --no-install-recommends \
-            build-essential pkg-config python3 curl ca-certificates xz-utils \
-            fakeroot dpkg rpm \
-            libgtk-3-0 libnotify4 libnss3 libxss1 libasound2 libxtst6 libsecret-1-0
-          node -v
-          corepack enable || true
-          npm install -g pnpm@12.8.1
-          pnpm -v
-          if ! command -v rustc >/dev/null 2>&1; then
-            curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
-          fi
-          . "$HOME/.cargo/env"
-          rustc --version
-
-      - name: Install JS dependencies
-        run: |
-          set -euo pipefail
-          export ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/
-          export ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/
-          pnpm install --frozen-lockfile
-
-      - name: Check install identity
-        run: node scripts/check-one-pi-identity.mjs
-
-      - name: Build host-core
-        run: |
-          set -euo pipefail
-          . "$HOME/.cargo/env"
-          # This runner has about 7 GB RAM. Full LTO with one codegen unit
-          # does not fit beside the Electron package step.
-          export CARGO_BUILD_JOBS=1
-          export CARGO_PROFILE_RELEASE_LTO=thin
-          export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=8
-          cargo build --release --locked -p host-core
-
       - name: Package deb
         run: |
           set -euo pipefail
-          . "$HOME/.cargo/env"
-          export ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/
-          export ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/
-          pnpm --filter "@pi-desktop/desktop^..." --fail-if-no-match build
-          pnpm --filter @pi-desktop/agent-runtime bundle
-          pnpm --filter @pi-desktop/desktop exec electron-vite build
-          pnpm --filter @pi-desktop/desktop exec electron-builder --linux deb --x64 --publish never
-          deb=$(find apps/desktop/release -maxdepth 1 -type f -name 'one-pi_*_amd64.deb' -print)
+          docker version
+          DOCKER_BUILDKIT=1 docker build -f docker/linux-deb.Dockerfile -t one-pi-deb:ci .
+          cid="$(docker create one-pi-deb:ci)"
+          rm -rf release-out
+          mkdir -p release-out
+          docker cp "$cid":/out/. release-out/
+          docker rm "$cid"
+          deb="$(find release-out -maxdepth 1 -type f -name 'one-pi_*_amd64.deb' -print)"
           test -n "$deb"
-          dpkg-deb -c "$deb" > /tmp/one-pi-deb.txt
-          grep -F '/opt/One-Pi/' /tmp/one-pi-deb.txt >/dev/null
-          grep -F '/usr/share/applications/one-pi.desktop' /tmp/one-pi-deb.txt >/dev/null
-          if grep -E '/opt/PI-Desktop/|pi-desktop\.desktop' /tmp/one-pi-deb.txt >/dev/null; then
-            echo 'deb still collides with the installed PI-Desktop package paths'
-            exit 1
-          fi
           echo "built $deb"
-          mkdir -p "$RUNNER_TEMP/out"
-          cp "$deb" "$RUNNER_TEMP/out/"
+          grep -F '/opt/One-Pi/' release-out/contents.txt >/dev/null
+          grep -F '/usr/share/applications/one-pi.desktop' release-out/contents.txt >/dev/null
 
       - name: Upload deb
         uses: actions/upload-artifact@v4
         with:
           name: one-pi-linux-amd64-deb
-          path: apps/desktop/release/one-pi_*_amd64.deb
+          path: release-out/one-pi_*_amd64.deb
           if-no-files-found: error
