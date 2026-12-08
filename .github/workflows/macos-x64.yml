@@ -76,7 +76,7 @@ jobs:
           find apps/desktop/release -maxdepth 2 -type f \( -name '*.dmg' -o -name '*.zip' \) -print
 
       - name: Upload macOS x64 artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: one-pi-macos-x64
           path: |
