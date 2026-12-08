@@ -1,0 +1,83 @@
+name: macOS x64
+
+# GitHub-hosted Intel runners are not available on this account. macos-26 is
+# arm64 and cross-compiles the Intel app, matching ai8621/BetterCapture.
+# Gitea also reads .github/workflows; the job condition keeps that runner
+# from picking up a macOS label.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac-x64:
+    name: One-Pi macOS Intel x64
+    if: github.repository_owner == 'ai8621'
+    runs-on: macos-26
+    timeout-minutes: 120
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: pnpm
+        run: npm install -g pnpm@12.8.1
+
+      - name: Rust x64 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin
+
+      - name: Check install identity
+        run: node scripts/check-one-pi-identity.mjs
+
+      - name: Build Intel app
+        run: |
+          set -euo pipefail
+          echo "runner $(uname -m)"
+          pnpm install --frozen-lockfile
+          pnpm --filter "@pi-desktop/desktop^..." --fail-if-no-match build
+          pnpm --filter @pi-desktop/desktop run bundle:runtime
+          cargo build --release --locked --target x86_64-apple-darwin -p host-core
+          mkdir -p target/release
+          cp target/x86_64-apple-darwin/release/pi-desktop-host-core target/release/pi-desktop-host-core
+          file target/release/pi-desktop-host-core | grep -q x86_64
+          pnpm --filter @pi-desktop/desktop exec electron-vite -- build
+          # Ad-hoc signature only. No Apple Developer ID is configured.
+          pnpm --filter @pi-desktop/desktop exec electron-builder -- --mac --x64 --publish never -c.mac.identity=-
+
+      - name: Verify Intel bundle
+        run: |
+          set -euo pipefail
+          app="$(find apps/desktop/release -type d -name 'One-Pi.app' -print -quit)"
+          test -n "$app"
+          bin="$(find "$app/Contents/MacOS" -type f -print -quit)"
+          host="$(find "$app/Contents/Resources" -type f -name 'pi-desktop-host-core' -print -quit)"
+          file "$bin"
+          file "$host"
+          file "$bin" | grep -q x86_64
+          file "$host" | grep -q x86_64
+          ident="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")"
+          test "$ident" = "net.aiuo.one-pi"
+          test ! -d "$(dirname "$app")/PI-Desktop.app"
+          find apps/desktop/release -maxdepth 2 -type f \( -name '*.dmg' -o -name '*.zip' \) -print
+
+      - name: Upload macOS x64 artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-pi-macos-x64
+          path: |
+            apps/desktop/release/*.dmg
+            apps/desktop/release/*.zip
+            apps/desktop/release/*-mac.zip
+          if-no-files-found: error
