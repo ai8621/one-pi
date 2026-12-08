@@ -16,6 +16,10 @@ jobs:
       - name: Package deb
         run: |
           set -euo pipefail
+          # The runner image ships the docker CLI without buildx. The host
+          # engine only builds through BuildKit, which the cache mounts need.
+          apk add --no-cache docker-cli-buildx
+          docker buildx version
           docker version
           DOCKER_BUILDKIT=1 docker build -f docker/linux-deb.Dockerfile -t one-pi-deb:ci .
           cid="$(docker create one-pi-deb:ci)"
