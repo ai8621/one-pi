@@ -67,4 +67,15 @@ must(read("crates/host-core/src/agent_capabilities.rs").includes('installation_d
 const importer = read("apps/desktop/electron/main/importers/pi.ts");
 must(importer.includes('".pi", "agent", "sessions"'), "pi importer must keep reading ~/.pi");
 
+
+const artifacts = read("crates/host-core/src/plans/artifact.rs");
+must(artifacts.includes('WORKSPACE_STATE_DIR: &str = ".one-pi"'), "plan artifacts use .one-pi");
+must(!artifacts.includes('".pi"') && !artifacts.includes(".pi/"), "plan artifacts must not use .pi");
+const builtinGoal = read("packages/agent-runtime/src/mode-definitions.ts");
+must(builtinGoal.includes('path: ".one-pi/goals/{{run.id}}.md"'), "builtin goal artifact");
+must(!builtinGoal.includes(".pi/goals"), "builtin goal must not use .pi/goals");
+const planPrompt = read("packages/agent-runtime/src/mode-prompts.ts");
+must(planPrompt.includes("host writes a new .one-pi/plan artifact"), "plan prompt path");
+must(!planPrompt.includes(".pi/plan"), "plan prompt must not use .pi/plan");
+
 console.log("one-pi identity ok");

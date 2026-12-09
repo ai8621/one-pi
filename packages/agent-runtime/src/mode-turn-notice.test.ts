@@ -42,7 +42,7 @@ const TURN: ModeTurnContext = {
   origin: "host",
   enteredStage: false,
   input: "Make checkout work",
-  artifactPaths: { goal: ".pi/goals/run-1.md" },
+  artifactPaths: { goal: ".one-pi/goals/run-1.md" },
 };
 
 /** The scripted model stops calling the probe on this request. */

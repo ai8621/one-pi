@@ -1320,13 +1320,13 @@ fn boot_interrupts_pending_and_queued_plan_work_without_replaying_it() {
                      ) VALUES
                        ('running-proposal', 'execution-session', 'turn-1', 'call-1',
                         'running', 'Running', '?', 'approved', 1, 1,
-                        '.pi/plan/running.md', 'hash', 7, 1, 'running-execution', 'running', 'auto'),
+                        '.one-pi/plan/running.md', 'hash', 7, 1, 'running-execution', 'running', 'auto'),
                        ('queued-proposal', 'execution-session', 'turn-2', 'call-2',
                         'queued', 'Queued', '?', 'approved', 2, 2,
-                        '.pi/plan/queued.md', 'hash', 6, 1, 'queued-execution', 'queued', 'auto'),
+                        '.one-pi/plan/queued.md', 'hash', 6, 1, 'queued-execution', 'queued', 'auto'),
                        ('pending-proposal', 'execution-session', 'turn-3', 'call-3',
                         'pending', 'Pending', '?', 'pending', 3, 3,
-                        '.pi/plan/pending.md', 'hash', 7, 1, NULL, NULL, 'auto')",
+                        '.one-pi/plan/pending.md', 'hash', 7, 1, NULL, NULL, 'auto')",
                     [],
                 )
                 .unwrap();

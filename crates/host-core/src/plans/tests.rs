@@ -175,7 +175,7 @@ fn oversized_markdown_is_rejected_before_artifact_creation() {
         )
         .unwrap_err();
     assert_eq!(error.to_string(), "PLAN_MARKDOWN_TOO_LARGE");
-    assert!(!root.join(".pi").exists());
+    assert!(!root.join(".one-pi").exists());
 }
 
 #[cfg(unix)]
@@ -186,8 +186,8 @@ fn existing_plan_symlink_is_rejected() {
     let outside = dir.path().join("outside");
     fs::create_dir_all(&root).unwrap();
     fs::create_dir_all(&outside).unwrap();
-    fs::create_dir_all(root.join(".pi")).unwrap();
-    std::os::unix::fs::symlink(&outside, root.join(".pi/plan")).unwrap();
+    fs::create_dir_all(root.join(".one-pi")).unwrap();
+    std::os::unix::fs::symlink(&outside, root.join(".one-pi/plan")).unwrap();
     let session = plan_session(&db, &root);
     let turn = live_turn(&db, &session.id);
     let error = PlanManager
@@ -691,8 +691,8 @@ fn every_kind_publishes_into_its_own_artifact_directory() {
         let (artifact, path) =
             publish_artifact(&root, kind, "Ship checkout", "# Contract\n- done").unwrap();
         assert!(
-            artifact.relative_path.starts_with(&format!(".pi/{kind}/")),
-            "{} should live under .pi/{kind}/",
+            artifact.relative_path.starts_with(&format!(".one-pi/{kind}/")),
+            "{} should live under .one-pi/{kind}/",
             artifact.relative_path
         );
         assert!(path.is_file());
@@ -740,7 +740,7 @@ fn goal_contract_round_trips_through_its_own_kind() {
         .as_ref()
         .unwrap()
         .relative_path
-        .starts_with(".pi/goal/"));
+        .starts_with(".one-pi/goal/"));
     assert_eq!(
         manager.active_kind(&db, &session.id).unwrap(),
         Some(KIND_GOAL)
@@ -831,8 +831,8 @@ fn submitting_the_other_contract_kind_is_rejected() {
         "PLAN_KIND_MISMATCH"
     );
     // Neither rejected submission may leave an artifact behind.
-    assert!(!root.join(".pi").join("goal").exists());
-    assert!(!root.join(".pi").join("plan").exists());
+    assert!(!root.join(".one-pi").join("goal").exists());
+    assert!(!root.join(".one-pi").join("plan").exists());
 }
 
 #[test]

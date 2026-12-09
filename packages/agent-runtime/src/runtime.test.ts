@@ -297,7 +297,7 @@ it("refreshes the staged objective before reading file references for the same p
     await runtime.prompt({
       text: "Review this line",
       modeTurn: { runId: "run", stageId: "work", origin: "user", enteredStage: true,
-        input: "Review snapshot objective", artifactPaths: { goal: ".pi/goals/run.md" } },
+        input: "Review snapshot objective", artifactPaths: { goal: ".one-pi/goals/run.md" } },
       attachments: [{ kind: "file", path: "/project/review.txt", name: "review.txt", lineRange: { start: 2, end: 2 } }],
     }, "prompt", "turn");
     expect(model).toHaveBeenCalledWith(expect.objectContaining({ content: expect.stringContaining("saved review line") }));
@@ -5138,7 +5138,7 @@ describe("DesktopAgentRuntime plan transitions", () => {
       plan: exactMarkdown,
       question: "Approve implementation?",
       artifact: {
-        relativePath: ".pi/plan/proposal-1.md",
+        relativePath: ".one-pi/plan/proposal-1.md",
         sha256: "abc123",
         sizeBytes: 31,
       },
@@ -5262,7 +5262,7 @@ describe("DesktopAgentRuntime plan transitions", () => {
       title: "Approved plan",
       question: "Proceed?",
       artifact: {
-        relativePath: ".pi/plan/proposal-1.md",
+        relativePath: ".one-pi/plan/proposal-1.md",
         sha256: "abc123",
         sizeBytes: 31,
       },
@@ -5345,7 +5345,7 @@ describe("DesktopAgentRuntime plan transitions", () => {
       title: "Oversized plan",
       question: "Proceed?",
       artifact: {
-        relativePath: ".pi/plan/proposal-oversized.md",
+        relativePath: ".one-pi/plan/proposal-oversized.md",
         sha256: "abc123",
         sizeBytes: 31,
       },
@@ -5426,7 +5426,7 @@ describe("DesktopAgentRuntime plan transitions", () => {
       title: "Approved plan",
       question: "Proceed?",
       artifact: {
-        relativePath: ".pi/plan/proposal-silent.md",
+        relativePath: ".one-pi/plan/proposal-silent.md",
         sha256: "abc123",
         sizeBytes: 24,
       },
@@ -5518,7 +5518,7 @@ describe("DesktopAgentRuntime plan transitions", () => {
       title: "Approved plan",
       question: "Proceed?",
       artifact: {
-        relativePath: ".pi/plan/proposal-progress.md",
+        relativePath: ".one-pi/plan/proposal-progress.md",
         sha256: "abc123",
         sizeBytes: 24,
       },
@@ -5609,7 +5609,7 @@ describe("DesktopAgentRuntime plan transitions", () => {
       title: "Approved plan",
       question: "Proceed?",
       artifact: {
-        relativePath: ".pi/plan/proposal-progress-silent.md",
+        relativePath: ".one-pi/plan/proposal-progress-silent.md",
         sha256: "abc123",
         sizeBytes: 24,
       },
@@ -5677,7 +5677,7 @@ describe("DesktopAgentRuntime plan transitions", () => {
       title: "Approved plan",
       question: "Proceed?",
       artifact: {
-        relativePath: ".pi/plan/proposal-final.md",
+        relativePath: ".one-pi/plan/proposal-final.md",
         sha256: "abc123",
         sizeBytes: 24,
       },
@@ -5720,7 +5720,7 @@ describe("DesktopAgentRuntime plan transitions", () => {
       title: "Approved plan",
       question: "Proceed?",
       artifact: {
-        relativePath: ".pi/plan/proposal-clean.md",
+        relativePath: ".one-pi/plan/proposal-clean.md",
         sha256: "abc123",
         sizeBytes: 24,
       },
@@ -5756,7 +5756,7 @@ describe("DesktopAgentRuntime plan transitions", () => {
       title: "Checkout works",
       question: "Approve this goal?",
       artifact: {
-        relativePath: ".pi/goal/proposal-goal-1.md",
+        relativePath: ".one-pi/goal/proposal-goal-1.md",
         sha256: "def456",
         sizeBytes: 42,
       },
@@ -10242,7 +10242,7 @@ describe("DesktopAgentRuntime per-turn context protection", () => {
           title: "t",
           question: "q",
           plan: "p",
-          artifact: { relativePath: ".pi/plan.md" },
+          artifact: { relativePath: ".one-pi/plan.md" },
         } as unknown as PlanExecution,
         "turn-3",
       ),

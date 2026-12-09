@@ -215,7 +215,7 @@ describe("Plan protocol contracts", () => {
 
   it("keeps the artifact and queued execution wire shapes explicit", () => {
     const artifact: PlanArtifact = {
-      relativePath: ".pi/plan/plan.md",
+      relativePath: ".one-pi/plan/plan.md",
       sha256: "sha256",
       sizeBytes: 6,
     };

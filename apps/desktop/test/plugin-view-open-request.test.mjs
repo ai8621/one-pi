@@ -6,8 +6,8 @@ const { fileManagerPluginTab, openWorkPanelTabState, replaceWorkPanelTabState, n
 const { planLocationDelivery } = await import("../electron/main/plugin-view-location.ts");
 
 test("two explicit opens of the same file reuse a tab but carry different commands", () => {
-  const first = fileManagerPluginTab(".pi/plan/计划.md");
-  const second = fileManagerPluginTab(".pi/plan/计划.md");
+  const first = fileManagerPluginTab(".one-pi/plan/计划.md");
+  const second = fileManagerPluginTab(".one-pi/plan/计划.md");
   assert.equal(first.id, second.id);
   assert.ok(first.openRequest?.id, "a file click must carry an explicit request identity");
   assert.notEqual(first.openRequest?.id, second.openRequest?.id);
@@ -94,7 +94,7 @@ test("a failed request remains retryable; a new click has independent identity",
 });
 
 test("cold identity and reserved path characters round trip together", () => {
-  const path = ".pi/plan/计划 #?& 空格.md", id = "click:#?& 中文";
+  const path = ".one-pi/plan/计划 #?& 空格.md", id = "click:#?& 中文";
   const url = new URL(viewEntryUrl("/plugin/views/index.html", path, undefined, id));
   assert.equal(url.searchParams.get("piViewOpen"), path);
   assert.equal(url.searchParams.get("piViewOpenRequestId"), id);

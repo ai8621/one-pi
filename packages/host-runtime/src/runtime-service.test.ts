@@ -338,7 +338,7 @@ describe("RuntimeService startup cancellation", () => {
     const starting = dispatcher.dispatchApprovedPlan({
       id: "execution-1", proposalId: "proposal-1", sessionId: "s1", state: "queued",
       title: "Approved work", plan: "Work", question: "Proceed?", targetPermissionMode: "ask",
-      artifact: { relativePath: ".pi/plan/approved.md", sha256: "a".repeat(64), sizeBytes: 4 },
+      artifact: { relativePath: ".one-pi/plan/approved.md", sha256: "a".repeat(64), sizeBytes: 4 },
     });
     await gate.reached;
     const stopping = service.abort("s1");

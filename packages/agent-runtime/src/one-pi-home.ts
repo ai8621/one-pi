@@ -6,6 +6,9 @@
  * subagents stay under that root so they do not share `~/.pi`, `~/.pi/agent`,
  * `~/.pi/modes`, or `~/.agents` with an installed PI-Desktop or the pi CLI.
  * A workspace uses `<workspace>/.one-pi` for the same reason.
+ * Plan and goal approvals are `<workspace>/.one-pi/plan` and
+ * `<workspace>/.one-pi/goal`. The builtin goal mode writes
+ * `<workspace>/.one-pi/goals`. These are not shared with `.pi`.
  *
  * Importers that only read another tool's config must keep those foreign
  * paths. Do not route them through this module.

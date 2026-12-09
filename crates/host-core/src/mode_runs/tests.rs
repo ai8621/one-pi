@@ -70,7 +70,7 @@ pub(super) fn definition(id: &str, permission: &str, stages: Value) -> Value {
     json!({
         "version": 1, "id": id, "label": id, "description": "", "permission": permission,
         "prompt": "", "source": "user",
-        "artifacts": [{ "id": "plan", "path": ".pi/flow/{{run.id}}.md", "requiredHeadings": ["Plan", "Risks"] }],
+        "artifacts": [{ "id": "plan", "path": ".one-pi/flow/{{run.id}}.md", "requiredHeadings": ["Plan", "Risks"] }],
         "budget": { "maxTurns": 20, "maxTokens": null },
         "returnTo": "agent",
         "stages": stages
@@ -214,7 +214,7 @@ fn full_lifecycle_returns_the_session_to_its_return_mode() {
     assert_eq!(wire["activeOrigin"], "user");
     assert!(wire.get("waitReason").is_none() && wire.get("finishedAt").is_none());
     let artifact = run.artifact_paths["plan"].clone();
-    assert_eq!(artifact, format!(".pi/flow/{}.md", run.id));
+    assert_eq!(artifact, format!(".one-pi/flow/{}.md", run.id));
     // Drafting is read-only even though the mode's agent stage comes later.
     assert_eq!(policy(&fx, &sid), Some(ToolPolicy::Contract));
 
@@ -630,8 +630,8 @@ fn artifacts_cannot_escape_the_workspace() {
     std::fs::create_dir_all(&outside).unwrap();
     #[cfg(unix)]
     {
-        std::os::unix::fs::symlink(&outside, fx.workspace.join(".pi")).unwrap();
-        let error = artifacts::write(&fx.workspace, ".pi/flow/x.md", "# Plan")
+        std::os::unix::fs::symlink(&outside, fx.workspace.join(".one-pi")).unwrap();
+        let error = artifacts::write(&fx.workspace, ".one-pi/flow/x.md", "# Plan")
             .unwrap_err()
             .to_string();
         assert!(error.starts_with("MODE_ARTIFACT_PATH"), "{error}");

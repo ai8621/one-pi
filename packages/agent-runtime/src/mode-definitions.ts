@@ -118,7 +118,7 @@ label: Goal
 description: Work across turns until the objective is verified
 artifacts:
   goal:
-    path: ".pi/goals/{{run.id}}.md"
+    path: ".one-pi/goals/{{run.id}}.md"
     requiredHeadings: [Objective, Acceptance criteria, Evidence]
 budget:
   maxTurns: 20

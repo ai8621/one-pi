@@ -40,9 +40,9 @@ function harness(sessions, activeSessionId) {
 
 test("a remote plan artifact open becomes a read-only preview request", () => {
   const h = harness([remoteSession], remoteSession.id);
-  h.panel.openWorkPanelTabForSession(remoteSession.id, fileWorkPanelTab(".pi/plan/plan-1.md"));
+  h.panel.openWorkPanelTabForSession(remoteSession.id, fileWorkPanelTab(".one-pi/plan/plan-1.md"));
   const state = h.get();
-  assert.deepEqual(state.remoteFileRequest, { sessionId: "remote:host:one", path: ".pi/plan/plan-1.md", seq: 1 });
+  assert.deepEqual(state.remoteFileRequest, { sessionId: "remote:host:one", path: ".one-pi/plan/plan-1.md", seq: 1 });
   assert.equal(state.workPanelOpen, true);
   assert.equal(state.workPanelTabs.length, 0);
   assert.equal(state.workPanelContexts[remoteSession.id], undefined);
@@ -50,8 +50,8 @@ test("a remote plan artifact open becomes a read-only preview request", () => {
 
 test("the file-manager view a local session would prefer downgrades to the same remote preview", () => {
   const h = harness([remoteSession], remoteSession.id);
-  h.panel.openWorkPanelTabForSession(remoteSession.id, fileManagerPluginTab(".pi/plan/plan-1.md"));
-  assert.deepEqual(h.get().remoteFileRequest, { sessionId: "remote:host:one", path: ".pi/plan/plan-1.md", seq: 1 });
+  h.panel.openWorkPanelTabForSession(remoteSession.id, fileManagerPluginTab(".one-pi/plan/plan-1.md"));
+  assert.deepEqual(h.get().remoteFileRequest, { sessionId: "remote:host:one", path: ".one-pi/plan/plan-1.md", seq: 1 });
 });
 
 test("remote tool, browser and subagent tabs stay closed", () => {
@@ -65,7 +65,7 @@ test("remote tool, browser and subagent tabs stay closed", () => {
 
 test("a background remote artifact records the request without revealing the panel", () => {
   const h = harness([remoteSession, localSession], localSession.id);
-  h.panel.openWorkPanelTabForSession(remoteSession.id, fileWorkPanelTab(".pi/plan/plan-2.md"));
+  h.panel.openWorkPanelTabForSession(remoteSession.id, fileWorkPanelTab(".one-pi/plan/plan-2.md"));
   const state = h.get();
   assert.equal(state.remoteFileRequest?.sessionId, "remote:host:one");
   assert.equal(state.workPanelOpen, false);
@@ -74,9 +74,9 @@ test("a background remote artifact records the request without revealing the pan
 
 test("remote sessions missing from the inventory still route read-only without an empty panel", () => {
   const h = harness([localSession], "remote:host:gone");
-  h.panel.openWorkPanelTabForSession("remote:host:gone", fileWorkPanelTab(".pi/plan/x.md"));
+  h.panel.openWorkPanelTabForSession("remote:host:gone", fileWorkPanelTab(".one-pi/plan/x.md"));
   const state = h.get();
-  assert.deepEqual(state.remoteFileRequest, { sessionId: "remote:host:gone", path: ".pi/plan/x.md", seq: 1 });
+  assert.deepEqual(state.remoteFileRequest, { sessionId: "remote:host:gone", path: ".one-pi/plan/x.md", seq: 1 });
   assert.equal(state.workPanelOpen, false);
 });
 
@@ -91,7 +91,7 @@ test("local sessions keep the tab strip and never produce a remote request", () 
 
 test("remoteFileTabPath maps only file and file-manager tabs to a remote path", () => {
   assert.equal(remoteFileTabPath(fileWorkPanelTab("a/b.md")), "a/b.md");
-  assert.equal(remoteFileTabPath(fileManagerPluginTab(".pi\\plan\\x.md")), ".pi/plan/x.md");
+  assert.equal(remoteFileTabPath(fileManagerPluginTab(".pi\\plan\\x.md")), ".one-pi/plan/x.md");
   assert.equal(remoteFileTabPath(browserPluginTab("https://example.com")), null);
   assert.equal(remoteFileTabPath(subagentWorkPanelTab("d1")), null);
   assert.equal(remoteFileTabPath(toolWorkPanelTab("review")), null);

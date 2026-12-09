@@ -23,7 +23,7 @@ const feature = {
   label: "Feature",
   description: "Spec, implement and verify one feature",
   artifacts: {
-    spec: { path: ".pi/runs/{{run.id}}/spec.md", template: "templates/spec.md", requiredHeadings: ["Goal", "Acceptance criteria"] },
+    spec: { path: ".one-pi/runs/{{run.id}}/spec.md", template: "templates/spec.md", requiredHeadings: ["Goal", "Acceptance criteria"] },
   },
   budget: { maxTurns: 30 },
   stages: {
@@ -176,13 +176,13 @@ describe("mode helpers", () => {
     expect(substituteModeVariables("{{run.id}} {{ run.input }} {{artifacts.spec.path}} {{x}}", {
       runId: "r1",
       runInput: "build it",
-      artifactPaths: { spec: ".pi/runs/r1/spec.md" },
-    })).toBe("r1 build it .pi/runs/r1/spec.md {{x}}");
+      artifactPaths: { spec: ".one-pi/runs/r1/spec.md" },
+    })).toBe("r1 build it .one-pi/runs/r1/spec.md {{x}}");
   });
 
   it("resolves artifact paths per run", () => {
     const result = parse(feature, "", { "templates/spec.md": "" });
-    expect(result.ok && modeArtifactPaths(result.definition, "abc")).toEqual({ spec: ".pi/runs/abc/spec.md" });
+    expect(result.ok && modeArtifactPaths(result.definition, "abc")).toEqual({ spec: ".one-pi/runs/abc/spec.md" });
   });
 
   it("finds missing headings outside code fences", () => {

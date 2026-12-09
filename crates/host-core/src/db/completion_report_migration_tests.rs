@@ -37,7 +37,7 @@ fn populated_v30(path: &Path, preexisting_report: bool) {
         INSERT INTO mode_runs(id,session_id,mode_id,snapshot_hash,input,stage_id,state,wait_reason,last_error,
             active_turn_id,active_origin,pending_gate,retry_counts,rounds_completed,tokens_used,max_turns,max_tokens,
             artifact_paths,settled_turns,created_at,updated_at,elapsed_ms,active_since_ms)
-        VALUES ('r','s','goal','legacy','objective','work','waiting','error','old error','t','host',2,'{\"work:0\":1}',3,400,20,10000,'{\"goal\":\".pi/goal.md\"}','[\"previous\"]',1,2,1234,NULL);
+        VALUES ('r','s','goal','legacy','objective','work','waiting','error','old error','t','host',2,'{\"work:0\":1}',3,400,20,10000,'{\"goal\":\".one-pi/goal.md\"}','[\"previous\"]',1,2,1234,NULL);
         INSERT INTO mode_gate_results(id,run_id,stage_id,gate_index,action,passed,evidence,tool_call_id,created_at)
         VALUES (7,'r','work',0,'run',1,'kept evidence','call',2);
         INSERT INTO turn_queue(id,session_id,principal,input_hash,content,permission_mode,position,created_at,start_goal)

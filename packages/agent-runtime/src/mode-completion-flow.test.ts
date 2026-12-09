@@ -12,7 +12,7 @@ const provider: RuntimeProviderConfig = {
 };
 const modeTurn: ModeTurnContext = {
   runId: "run-1", stageId: "work", origin: "host", enteredStage: false,
-  input: "Build the authorized artifact", artifactPaths: { goal: ".pi/goals/run-1.md" },
+  input: "Build the authorized artifact", artifactPaths: { goal: ".one-pi/goals/run-1.md" },
 };
 const blocked: ModeCompletionReport = {
   status: "blocked", outcomes: [{ criterion: "Build", outcome: "unverified", evidence: "Approval is missing" }],

@@ -179,8 +179,8 @@ try {
   const startedBudget = host.matchingNotifications("modes.changed", (note) => note.params?.sessionId === a.id)[0]?.params.run?.maxTurns;
   await drain(a, 6);
   const aRun = await run(a.id);
-  const goalFiles = await readdir(join(a.workspace, ".pi/goals")).catch(() => []);
-  const artifact = goalFiles[0] ? await readFile(join(a.workspace, ".pi/goals", goalFiles[0]), "utf8") : "";
+  const goalFiles = await readdir(join(a.workspace, ".one-pi/goals")).catch(() => []);
+  const artifact = goalFiles[0] ? await readFile(join(a.workspace, ".one-pi/goals", goalFiles[0]), "utf8") : "";
   report.complete = {
     turns: a.turns.map((turn) => ({ origin: turn.origin, mode: turn.mode, requests: turn.requests, tools: turn.tools.map((tool) => tool.name) })),
     budgetAtStart: startedBudget,

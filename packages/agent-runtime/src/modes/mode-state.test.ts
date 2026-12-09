@@ -16,7 +16,7 @@ const TURN: ModeTurnContext = {
   origin: "host",
   enteredStage: false,
   input: "Make checkout work",
-  artifactPaths: { goal: ".pi/goals/run-1.md" },
+  artifactPaths: { goal: ".one-pi/goals/run-1.md" },
 };
 
 const missing = async () => ({ status: "missing" as const });

@@ -24,7 +24,7 @@ await withScenario("mode-workflow", async ({ host, workspace }) => {
   const definition = {
     version: 1, id: "acceptance", label: "Acceptance", description: "Offline test",
     source: "user", permission: "agent", prompt: "Verify the requested change.",
-    artifacts: [{ id: "spec", path: ".pi/runs/{{run.id}}/spec.md", requiredHeadings: ["Goal", "Evidence"] }],
+    artifacts: [{ id: "spec", path: ".one-pi/runs/{{run.id}}/spec.md", requiredHeadings: ["Goal", "Evidence"] }],
     budget: { maxTurns: 20, maxTokens: null }, returnTo: "agent",
     stages: [
       { id: "draft", permission: "contract", prompt: "Draft the spec.", loop: false,

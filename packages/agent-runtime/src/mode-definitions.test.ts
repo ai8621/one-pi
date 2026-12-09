@@ -68,7 +68,7 @@ describe("loadModeDefinitions", () => {
       label: "Goal",
       budget: { maxTurns: 20, maxTokens: null },
       returnTo: "agent",
-      artifacts: [{ id: "goal", path: ".pi/goals/{{run.id}}.md", requiredHeadings: ["Objective", "Acceptance criteria", "Evidence"] }],
+      artifacts: [{ id: "goal", path: ".one-pi/goals/{{run.id}}.md", requiredHeadings: ["Objective", "Acceptance criteria", "Evidence"] }],
     });
     expect(goal.stages).toEqual([{
       id: "work",

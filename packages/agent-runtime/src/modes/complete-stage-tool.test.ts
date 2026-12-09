@@ -13,7 +13,7 @@ const TURN: ModeTurnContext = {
   origin: "user",
   enteredStage: true,
   input: "Make checkout work",
-  artifactPaths: { goal: ".pi/goals/run-1.md" },
+  artifactPaths: { goal: ".one-pi/goals/run-1.md" },
 };
 
 const RUN = { id: "run-1" };

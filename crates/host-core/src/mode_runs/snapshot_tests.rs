@@ -17,7 +17,7 @@ pub(super) fn goal_snapshot() -> Value {
         "source": "builtin",
         "artifacts": [{
             "id": "goal",
-            "path": ".pi/goals/{{run.id}}.md",
+            "path": ".one-pi/goals/{{run.id}}.md",
             "requiredHeadings": ["Objective", "Acceptance criteria", "Evidence"]
         }],
         "budget": { "maxTurns": 20, "maxTokens": null },
@@ -138,8 +138,8 @@ fn each_invalid_rule_is_rejected() {
 
 #[test]
 fn artifact_paths_follow_the_workspace_relative_rules() {
-    assert!(valid_artifact_path(".pi/goals/{{run.id}}.md"));
-    assert!(valid_artifact_path(".pi/goals/{{ run.id }}.md"));
+    assert!(valid_artifact_path(".one-pi/goals/{{run.id}}.md"));
+    assert!(valid_artifact_path(".one-pi/goals/{{ run.id }}.md"));
     assert!(valid_artifact_path("notes.md"));
     assert!(!valid_artifact_path(""));
     assert!(!valid_artifact_path("a/../b.md"));

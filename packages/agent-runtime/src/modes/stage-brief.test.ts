@@ -189,12 +189,12 @@ describe("stage brief", () => {
     const definition = goal();
     const brief = stageBrief(definition, definition.stages[0], turn({
       stageId: "work",
-      artifactPaths: { goal: ".pi/goals/run-7.md" },
+      artifactPaths: { goal: ".one-pi/goals/run-7.md" },
     }));
     expect(brief).toContain("stage `work` (1 of 1)");
     expect(brief).toContain("This stage repeats");
-    expect(brief).toContain("- `goal`: `.pi/goals/run-7.md`; required headings: Objective, Acceptance criteria, Evidence");
-    expect(brief).toContain("1. Artifact `goal` (`.pi/goals/run-7.md`) must exist with the headings \"Objective\", \"Acceptance criteria\", \"Evidence\".");
+    expect(brief).toContain("- `goal`: `.one-pi/goals/run-7.md`; required headings: Objective, Acceptance criteria, Evidence");
+    expect(brief).toContain("1. Artifact `goal` (`.one-pi/goals/run-7.md`) must exist with the headings \"Objective\", \"Acceptance criteria\", \"Evidence\".");
   });
 });
 
