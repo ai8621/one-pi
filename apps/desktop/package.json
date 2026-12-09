@@ -272,7 +272,6 @@
     },
     "linux": {
       "executableName": "one-pi",
-      "desktopName": "one-pi.desktop",
       "syncDesktopName": true,
       "artifactName": "One-Pi-${version}-linux-${arch}.${ext}",
       "target": [
@@ -305,6 +304,7 @@
     ],
     "asar": {
       "smartUnpack": false
-    }
+    },
+    "desktopName": "one-pi.desktop"
   }
 }

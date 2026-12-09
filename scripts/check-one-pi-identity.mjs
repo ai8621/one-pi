@@ -22,7 +22,7 @@ must(host.includes('.join(".one-pi")'), "host-core data dir");
 must(pkg.build.productName === "One-Pi", "productName");
 must(pkg.build.appId === "net.aiuo.one-pi", "appId");
 must(pkg.build.linux.executableName === "one-pi", "executable");
-must(pkg.build.linux.desktopName === "one-pi.desktop", "linux desktopName");
+must(pkg.build.desktopName === "one-pi.desktop", "desktopName");
 must(pkg.build.deb.packageName === "one-pi", "deb package");
 must(pkg.build.rpm.packageName === "one-pi", "rpm package");
 must(pkg.desktopName === "one-pi.desktop", "desktop file");
