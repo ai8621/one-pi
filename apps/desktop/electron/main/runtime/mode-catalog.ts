@@ -1,7 +1,7 @@
 /**
  * Mode definition catalog (ADR mode-definitions, issue #2544).
  *
- * Electron main owns the user's global `~/.pi/modes` directory: it reads the
+ * Electron main owns the user's global `~/.one-pi/modes` directory: it reads the
  * documents, hands them to the agent-runtime loader for strict validation, and
  * keeps the parsed catalog for the renderer and for the snapshots it attaches
  * to `session.configure`. Workspaces never provide modes.
@@ -19,11 +19,11 @@
  * Creation writes the new format; legacy documents remain editable in place.
  */
 import { readdir } from "node:fs/promises";
-import { homedir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import {
   builtinModeSource,
   loadModeDefinitions,
+  onePiModesDir,
   type UserModeDocument,
 } from "@pi-desktop/agent-runtime";
 import {
@@ -59,7 +59,7 @@ function isBuiltinId(id: string): boolean {
 const MAX_USER_MODE_DIRECTORIES = 64;
 
 export function modeDefinitionsDir(): string {
-  return join(homedir(), ".pi", "modes");
+  return onePiModesDir();
 }
 
 function modeError(errorCode: string, message: string, data?: Record<string, unknown>): Error {
@@ -270,7 +270,7 @@ export function createModeCatalogService(options: {
 
   return {
     directory: dir,
-    /** Rescans `~/.pi/modes`, so edits made outside the app show up. */
+    /** Rescans `~/.one-pi/modes`, so edits made outside the app show up. */
     catalog: (): Promise<ModeCatalog> => refresh(),
     refresh,
     /** Parsed definition, or undefined for an unknown or unavailable id. */

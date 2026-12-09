@@ -7,8 +7,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
-/// The only on-disk roots owned by user-facing agent capability management.
-pub const AGENTS_DIR: &str = ".agents";
+/// Project capability root, relative to a workspace (`<workspace>/.one-pi/agents`).
+/// Global capabilities use `<data-dir>/agents` (`~/.one-pi/agents`), not `~/.agents`.
+pub const AGENTS_DIR: &str = ".one-pi/agents";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CapabilityLevel {
@@ -253,12 +254,25 @@ impl CapabilityState {
     }
 }
 
+/// Same root host-core opens as its database directory: `PI_DESKTOP_DATA_DIR`
+/// or `~/.one-pi`.
+pub fn installation_data_dir() -> PathBuf {
+    if let Ok(configured) = std::env::var("PI_DESKTOP_DATA_DIR") {
+        let trimmed = configured.trim();
+        if !trimmed.is_empty() {
+            return PathBuf::from(trimmed);
+        }
+    }
+    dirs::home_dir()
+        .unwrap_or_else(|| PathBuf::from("."))
+        .join(".one-pi")
+}
+
 /// Repoints the global capability root, the way `PI_DESKTOP_DATA_DIR` repoints
 /// the app-local data directory.
 ///
-/// The global `.agents` root is otherwise the real home directory, which leaves
-/// the global half of a level switch untestable and makes an isolated install
-/// impossible. An empty value falls back to the home directory.
+/// Without this override the root is `<data dir>/agents` (`~/.one-pi/agents`),
+/// not `~/.agents`. An empty value falls back to that installation root.
 pub const AGENTS_DIR_ENV: &str = "PI_DESKTOP_AGENTS_DIR";
 
 pub fn global_agents_dir() -> PathBuf {
@@ -268,9 +282,7 @@ pub fn global_agents_dir() -> PathBuf {
             return PathBuf::from(trimmed);
         }
     }
-    dirs::home_dir()
-        .unwrap_or_else(|| PathBuf::from("."))
-        .join(AGENTS_DIR)
+    installation_data_dir().join("agents")
 }
 
 pub fn capability_dir(

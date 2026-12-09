@@ -5,8 +5,8 @@
  * `APPEND_SYSTEM.md` (append to it) in two locations, discovered
  * independently and each picked as a single winner — project before global:
  *
- * - `<workspace>/.pi/SYSTEM.md` / `.pi/APPEND_SYSTEM.md` (project)
- * - `~/.pi/agent/SYSTEM.md` / `~/.pi/agent/APPEND_SYSTEM.md` (global)
+ * - `<workspace>/.one-pi/SYSTEM.md` / `.one-pi/APPEND_SYSTEM.md` (project)
+ * - `~/.one-pi/agent/SYSTEM.md` / `~/.one-pi/agent/APPEND_SYSTEM.md` (global)
  *
  * PI-Desktop follows the same discovery and precedence. One deliberate
  * deviation, recorded in spec 03-runtime/02-agent-runtime.md §7: replacing
@@ -20,8 +20,8 @@
  */
 
 import { readFile } from "node:fs/promises";
-import { homedir } from "node:os";
 import { join } from "node:path";
+import { onePiAgentDir, onePiProjectRoot } from "./one-pi-home.js";
 
 const MAX_PROMPT_BYTES = 64 * 1024;
 
@@ -41,8 +41,8 @@ export function customSystemPromptDirs(
   workspaceRoot: string | null | undefined,
 ): CustomSystemPromptDirs {
   return {
-    ...(workspaceRoot?.trim() ? { project: join(workspaceRoot.trim(), ".pi") } : {}),
-    global: join(homedir(), ".pi", "agent"),
+    ...(workspaceRoot?.trim() ? { project: onePiProjectRoot(workspaceRoot.trim()) } : {}),
+    global: onePiAgentDir(),
   };
 }
 

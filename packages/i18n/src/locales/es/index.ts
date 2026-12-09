@@ -986,7 +986,7 @@ export const es = {
       "saving": "Guardando…",
       "saved": "Modo guardado",
       "source": "Código de la definición",
-      "builtinHint": "Al guardar, tu versión se escribe en ~/.pi/modes/{{id}}/mode.md y reemplaza al modo integrado. Restaurar predeterminado elimina ese archivo.",
+      "builtinHint": "Al guardar, tu versión se escribe en ~/.one-pi/modes/{{id}}/mode.md y reemplaza al modo integrado. Restaurar predeterminado elimina ese archivo.",
       "customized": "Personalizado",
       "restore": "Restaurar predeterminado",
       "restoreConfirm": "Haz clic de nuevo para restaurar",

@@ -131,8 +131,8 @@ export type McpOAuthLoginEvent = {
 );
 
 /**
- * A skill document the user owns, stored under `~/.agents/skills` or a
- * project's `.agents/skills` directory.
+ * A skill document the user owns, stored under `~/.one-pi/agents/skills` or a
+ * project's `.one-pi/agents/skills` directory.
  *
  * Reaches the model through the same catalog-plus-`Skill`-tool path as built-in
  * and plugin skills (D174), so the three are indistinguishable once loaded.
@@ -178,7 +178,7 @@ export type UserSkillInput = {
 };
 
 /**
- * A global subagent definition the user owns, stored as `~/.agents/subagents/<id>.md`
+ * A global subagent definition the user owns, stored as `~/.one-pi/agents/subagents/<id>.md`
  * (D202, ADR 0063). Project roots do not provide subagent definitions.
  *
  * `id` and `name` are deliberately the same string: the name

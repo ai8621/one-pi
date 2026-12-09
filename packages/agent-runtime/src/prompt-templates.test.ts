@@ -1,5 +1,5 @@
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
@@ -156,9 +156,28 @@ describe("loadComposerTemplates", () => {
   });
 
   it("derives the project dir from the workspace root", () => {
-    const dirs = composerTemplateDirs("/tmp/ws");
-    expect(dirs.project).toBe(join("/tmp/ws", ".pi", "prompts"));
-    expect(dirs.user.endsWith(join(".pi", "agent", "prompts"))).toBe(true);
-    expect(composerTemplateDirs(null).project).toBeUndefined();
+    const saved = {
+      data: process.env.PI_DESKTOP_DATA_DIR,
+      agents: process.env.PI_DESKTOP_AGENTS_DIR,
+      dev: process.env.PI_DESKTOP_DEV,
+    };
+    delete process.env.PI_DESKTOP_DATA_DIR;
+    delete process.env.PI_DESKTOP_AGENTS_DIR;
+    delete process.env.PI_DESKTOP_DEV;
+    try {
+      const dirs = composerTemplateDirs("/tmp/ws");
+      expect(dirs.project).toBe(join("/tmp/ws", ".one-pi", "prompts"));
+      expect(dirs.user).toBe(join(homedir(), ".one-pi", "agent", "prompts"));
+      expect(composerTemplateDirs(null).project).toBeUndefined();
+    } finally {
+      for (const [key, value] of Object.entries({
+        PI_DESKTOP_DATA_DIR: saved.data,
+        PI_DESKTOP_AGENTS_DIR: saved.agents,
+        PI_DESKTOP_DEV: saved.dev,
+      })) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    }
   });
 });

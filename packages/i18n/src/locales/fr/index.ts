@@ -987,7 +987,7 @@ export const fr = {
       "saving": "Enregistrement…",
       "saved": "Mode enregistré",
       "source": "Source de la définition",
-      "builtinHint": "L’enregistrement écrit votre version dans ~/.pi/modes/{{id}}/mode.md, qui remplace le mode intégré. Restaurer par défaut supprime ce fichier.",
+      "builtinHint": "L’enregistrement écrit votre version dans ~/.one-pi/modes/{{id}}/mode.md, qui remplace le mode intégré. Restaurer par défaut supprime ce fichier.",
       "customized": "Personnalisé",
       "restore": "Restaurer par défaut",
       "restoreConfirm": "Cliquez à nouveau pour restaurer",

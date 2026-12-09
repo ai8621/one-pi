@@ -987,7 +987,7 @@ export const de = {
       "saving": "Wird gespeichert…",
       "saved": "Modus gespeichert",
       "source": "Definitionsquelle",
-      "builtinHint": "Beim Speichern wird deine Version in ~/.pi/modes/{{id}}/mode.md geschrieben und ersetzt den integrierten Modus. „Standard wiederherstellen“ löscht diese Datei.",
+      "builtinHint": "Beim Speichern wird deine Version in ~/.one-pi/modes/{{id}}/mode.md geschrieben und ersetzt den integrierten Modus. „Standard wiederherstellen“ löscht diese Datei.",
       "customized": "Angepasst",
       "restore": "Standard wiederherstellen",
       "restoreConfirm": "Zum Wiederherstellen erneut klicken",

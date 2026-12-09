@@ -29,4 +29,42 @@ must(pkg.build.rpm.packageName === "one-pi", "rpm package");
 must(pkg.desktopName === "one-pi.desktop", "desktop file");
 must(pkg.build.deb.packageName !== "pi-desktop", "deb must not replace pi-desktop");
 must(!host.includes('.join(".pi-desktop")'), "host-core must not default to ~/.pi-desktop");
+
+const ownSources = [
+  "packages/agent-runtime/src/one-pi-home.ts",
+  "packages/agent-runtime/src/custom-system-prompt.ts",
+  "packages/agent-runtime/src/native-pi-session.ts",
+  "packages/agent-runtime/src/project-instructions.ts",
+  "packages/agent-runtime/src/prompt-templates.ts",
+  "packages/agent-runtime/src/extensions/discovery.ts",
+  "packages/agent-runtime/src/subagent-definitions.ts",
+  "packages/agent-runtime/src/mode-definitions.ts",
+  "apps/desktop/electron/main/runtime/mode-catalog.ts",
+  "apps/desktop/src/components/settings/AgentMcpPage.tsx",
+  "apps/desktop/src/components/settings/AgentSkillsPage.tsx",
+  "apps/desktop/src/components/settings/AgentSubagentsPage.tsx",
+  "crates/host-core/src/agent_capabilities.rs",
+  "crates/host-core/src/config_sync/domains_capture.rs",
+];
+const forbidden = [
+  'join(homedir(), ".pi"',
+  'join(homedir(), ".agents"',
+  'home.join(".pi")',
+  'join(".pi").join("agent")',
+  '"~/.agents/',
+  '"~/.pi/',
+  "`.agents/",
+];
+for (const file of ownSources) {
+  const source = read(file);
+  for (const needle of forbidden) {
+    must(!source.includes(needle), `${file} still contains ${needle}`);
+  }
+}
+must(read("packages/agent-runtime/src/one-pi-home.ts").includes('ONE_PI_DIR_NAME = ".one-pi"'), "one-pi home");
+must(read("crates/host-core/src/agent_capabilities.rs").includes('AGENTS_DIR: &str = ".one-pi/agents"'), "project agents dir");
+must(read("crates/host-core/src/agent_capabilities.rs").includes('installation_data_dir().join("agents")'), "global agents dir");
+const importer = read("apps/desktop/electron/main/importers/pi.ts");
+must(importer.includes('".pi", "agent", "sessions"'), "pi importer must keep reading ~/.pi");
+
 console.log("one-pi identity ok");

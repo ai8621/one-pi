@@ -57,10 +57,10 @@ import {
 } from "../icons";
 import { TooltipButton, cx } from "../ui";
 
-const GLOBAL_MCP_PATH = "~/.agents/servers";
+const GLOBAL_MCP_PATH = "~/.one-pi/agents/servers";
 
 function projectMcpPath(projectPath: string | null): string {
-  return projectPath ? `${projectPath}/.agents/servers` : "<project-root>/.agents/servers";
+  return projectPath ? `${projectPath}/.one-pi/agents/servers` : "<project-root>/.one-pi/agents/servers";
 }
 
 /**

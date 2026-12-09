@@ -11,11 +11,11 @@ it("compares worktree instructions and the custom prompt from its launch root", 
   try {
     const project = join(root, "project");
     const worktree = join(root, "worktree");
-    await mkdir(join(project, ".pi"), { recursive: true });
-    await mkdir(join(worktree, ".pi"), { recursive: true });
-    const prompt = join(project, ".pi", "SYSTEM.md");
+    await mkdir(join(project, ".one-pi"), { recursive: true });
+    await mkdir(join(worktree, ".one-pi"), { recursive: true });
+    const prompt = join(project, ".one-pi", "SYSTEM.md");
     await writeFile(prompt, "Project system prompt.");
-    await writeFile(join(worktree, ".pi", "SYSTEM.md"), "Different worktree prompt.");
+    await writeFile(join(worktree, ".one-pi", "SYSTEM.md"), "Different worktree prompt.");
     await writeFile(join(worktree, "AGENTS.md"), "Worktree instructions.");
     const local = await loadInstructionChain(worktree);
     const supplied = await loadCustomSystemPrompt(project);

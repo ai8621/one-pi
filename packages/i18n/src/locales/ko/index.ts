@@ -993,7 +993,7 @@ export const ko = {
       saving: "저장 중…",
       saved: "모드를 저장했습니다",
       source: "정의 소스",
-      builtinHint: "저장하면 내 버전이 ~/.pi/modes/{{id}}/mode.md에 기록되어 기본 제공 모드를 대체합니다. 기본값 복원은 이 파일을 삭제합니다.",
+      builtinHint: "저장하면 내 버전이 ~/.one-pi/modes/{{id}}/mode.md에 기록되어 기본 제공 모드를 대체합니다. 기본값 복원은 이 파일을 삭제합니다.",
       customized: "사용자 지정됨",
       restore: "기본값 복원",
       restoreConfirm: "다시 클릭하여 복원",

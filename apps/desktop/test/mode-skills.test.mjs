@@ -41,7 +41,7 @@ const DOCUMENT = (name, body = "Follow these steps.") =>
   `---\nname: ${name}\ndescription: ${name} workflow\n---\n\n${body}\n`;
 
 /**
- * A throwaway `~/.pi/modes` tree: `<root>/<mode>/skills/<name>/SKILL.md`.
+ * A throwaway `~/.one-pi/modes` tree: `<root>/<mode>/skills/<name>/SKILL.md`.
  * `catalog` is what `createModeCatalogService` would return for it: a mode
  * normally has a `mode.yaml` bundle, `setLegacy` marks one that only has a
  * `mode.md` (no bundle, so no private skills), and `disable` rewrites the

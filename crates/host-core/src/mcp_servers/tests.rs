@@ -206,7 +206,7 @@ fn a_global_server_moves_into_a_project_with_its_state() {
         );
         assert!(!moved.enabled);
         assert!(!home.path().join("servers/files.json").exists());
-        assert!(project.path().join(".agents/servers/files.json").is_file());
+        assert!(project.path().join(".one-pi/agents/servers/files.json").is_file());
         assert!(registry
             .list(CapabilityLevel::Global, None)
             .unwrap()
@@ -257,7 +257,7 @@ fn a_destination_collision_renames_the_arriving_server() {
             .iter()
             .any(|record| record.id == "files" && record.label == "Files"));
         let document =
-            fs::read_to_string(project.path().join(".agents/servers/files-2.json")).unwrap();
+            fs::read_to_string(project.path().join(".one-pi/agents/servers/files-2.json")).unwrap();
         assert!(document.contains("\"id\": \"files-2\""));
         assert!(document.contains("\"label\": \"Files (2)\""));
     });
@@ -288,7 +288,7 @@ fn a_project_server_moves_to_global_without_leaving_a_project_override() {
         assert_eq!(moved.project_path, None);
         assert!(!moved.enabled);
         assert!(home.path().join("servers/files.json").is_file());
-        assert!(!project.path().join(".agents/servers/files.json").exists());
+        assert!(!project.path().join(".one-pi/agents/servers/files.json").exists());
         // The disabled state is now the global default: it follows the
         // document, and no project-only entry is left behind.
         assert!(!registry.state.enabled(
@@ -321,7 +321,7 @@ fn transferring_within_one_directory_changes_nothing() {
         let target = CapabilityTarget::new(CapabilityLevel::Project, Some(&project_path)).unwrap();
         let same = registry.transfer("files", &target, &target).unwrap();
         assert_eq!(same.id, "files");
-        assert!(project.path().join(".agents/servers/files.json").is_file());
+        assert!(project.path().join(".one-pi/agents/servers/files.json").is_file());
     });
 }
 
@@ -356,7 +356,7 @@ fn a_case_differing_id_at_the_destination_is_not_overwritten() {
         local.project_path = Some(project_path.clone());
         registry.upsert(local).unwrap();
         let existing =
-            fs::read_to_string(project.path().join(".agents/servers/FILES.json")).unwrap();
+            fs::read_to_string(project.path().join(".one-pi/agents/servers/FILES.json")).unwrap();
 
         let moved = registry
             .transfer(
@@ -371,12 +371,12 @@ fn a_case_differing_id_at_the_destination_is_not_overwritten() {
         assert_eq!(moved.id, "files-2");
         assert!(!home.path().join("servers/files.json").exists());
         assert_eq!(
-            fs::read_to_string(project.path().join(".agents/servers/FILES.json")).unwrap(),
+            fs::read_to_string(project.path().join(".one-pi/agents/servers/FILES.json")).unwrap(),
             existing
         );
         assert!(project
             .path()
-            .join(".agents/servers/files-2.json")
+            .join(".one-pi/agents/servers/files-2.json")
             .is_file());
         let listed = registry
             .list(CapabilityLevel::Project, Some(&project_path))
@@ -402,7 +402,7 @@ fn a_rename_never_writes_over_a_file_the_scan_does_not_list() {
         local.level = Some("project".into());
         local.project_path = Some(project_path.clone());
         registry.upsert(local).unwrap();
-        let bogus = project.path().join(".agents/servers/files.json");
+        let bogus = project.path().join(".one-pi/agents/servers/files.json");
         fs::write(&bogus, "not a server config").unwrap();
 
         let error = registry
@@ -451,7 +451,7 @@ fn moving_one_projects_server_to_global_keeps_another_projects_state() {
 
         // Project B's document and its disabled state survive: moving A's
         // same-id server says nothing about B.
-        assert!(other.path().join(".agents/servers/files.json").is_file());
+        assert!(other.path().join(".one-pi/agents/servers/files.json").is_file());
         assert!(!registry.state.enabled(
             MCP_KIND,
             CapabilityLevel::Project,

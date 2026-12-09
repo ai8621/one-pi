@@ -51,10 +51,10 @@ import { AgentSkillImportPanel } from "../../features/settings/imports/AgentSkil
 import { ImportToggleButton } from "../../features/settings/import-workbench";
 
 import { TooltipButton } from "../ui";
-const GLOBAL_SKILLS_PATH = "~/.agents/skills";
+const GLOBAL_SKILLS_PATH = "~/.one-pi/agents/skills";
 
 function projectSkillsPath(projectPath: string | null): string {
-  return projectPath ? `${projectPath}/.agents/skills` : "<project-root>/.agents/skills";
+  return projectPath ? `${projectPath}/.one-pi/agents/skills` : "<project-root>/.one-pi/agents/skills";
 }
 
 type SkillEditorState = {

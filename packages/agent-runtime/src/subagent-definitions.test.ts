@@ -165,7 +165,22 @@ describe("loadSubagentDefinitions", () => {
     );
     const { definitions, diagnostics } = await loadSubagentDefinitions(null);
 
-    expect(subagentDefinitionDir(dir)).toBe(join(homedir(), ".agents", "subagents"));
+    const savedData = process.env.PI_DESKTOP_DATA_DIR;
+    const savedAgents = process.env.PI_DESKTOP_AGENTS_DIR;
+    const savedDev = process.env.PI_DESKTOP_DEV;
+    delete process.env.PI_DESKTOP_DATA_DIR;
+    delete process.env.PI_DESKTOP_AGENTS_DIR;
+    delete process.env.PI_DESKTOP_DEV;
+    try {
+      expect(subagentDefinitionDir(dir)).toBe(join(homedir(), ".one-pi", "agents", "subagents"));
+    } finally {
+      if (savedData === undefined) delete process.env.PI_DESKTOP_DATA_DIR;
+      else process.env.PI_DESKTOP_DATA_DIR = savedData;
+      if (savedAgents === undefined) delete process.env.PI_DESKTOP_AGENTS_DIR;
+      else process.env.PI_DESKTOP_AGENTS_DIR = savedAgents;
+      if (savedDev === undefined) delete process.env.PI_DESKTOP_DEV;
+      else process.env.PI_DESKTOP_DEV = savedDev;
+    }
     expect(definitions.every((d) => d.source === "builtin")).toBe(true);
     expect(definitions.map((d) => d.name)).not.toContain("project-only");
     expect(diagnostics).toEqual([]);

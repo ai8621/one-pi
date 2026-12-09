@@ -26,7 +26,7 @@ fn imports_one_file_into_the_selected_agents_directory() {
             input("Ignored", "project", Some(app.path().to_str().unwrap())),
         )
         .unwrap();
-    let target = app.path().join(".agents/skills/review.md");
+    let target = app.path().join(".one-pi/agents/skills/review.md");
     assert_eq!(record.level.as_deref(), Some("project"));
     let normalized_project =
         crate::agent_capabilities::normalize_project_path(app.path().to_str().unwrap());
@@ -48,19 +48,19 @@ fn project_skills_shadow_global_skills_by_name() {
     let global = app.path().join("global");
     let project = app.path().join("project");
     fs::create_dir_all(global.join("skills")).unwrap();
-    fs::create_dir_all(project.join(".agents/skills")).unwrap();
+    fs::create_dir_all(project.join(".one-pi/agents/skills")).unwrap();
     fs::write(
         global.join("skills/review.md"),
         "---\nname: Review\n---\n\nGlobal\n",
     )
     .unwrap();
     fs::write(
-        project.join(".agents/skills/review.md"),
+        project.join(".one-pi/agents/skills/review.md"),
         "---\nname: Review\n---\n\nProject\n",
     )
     .unwrap();
     let (fields, body) =
-        parse_front_matter(&fs::read_to_string(project.join(".agents/skills/review.md")).unwrap());
+        parse_front_matter(&fs::read_to_string(project.join(".one-pi/agents/skills/review.md")).unwrap());
     assert_eq!(fields.get("name").map(String::as_str), Some("Review"));
     assert_eq!(body, "Project");
 }
@@ -92,7 +92,7 @@ fn disabled_project_skill_shadows_global_skill() {
     let mut project = global.clone();
     project.level = Some("project".into());
     project.project_path = Some("/repo".into());
-    project.path = "/repo/.agents/skills/review.md".into();
+    project.path = "/repo/.one-pi/agents/skills/review.md".into();
     let active = merge_active_records(vec![global], vec![project.clone()]);
     assert_eq!(active, vec![project]);
 }
@@ -209,15 +209,15 @@ fn import_uses_parent_directory_when_name_is_not_ascii() {
 fn directory_skills_do_not_collide_on_the_skill_file_stem() {
     let app = tempdir().unwrap();
     let project = app.path().to_str().unwrap();
-    fs::create_dir_all(app.path().join(".agents/skills/pdf")).unwrap();
-    fs::create_dir_all(app.path().join(".agents/skills/docx")).unwrap();
+    fs::create_dir_all(app.path().join(".one-pi/agents/skills/pdf")).unwrap();
+    fs::create_dir_all(app.path().join(".one-pi/agents/skills/docx")).unwrap();
     fs::write(
-        app.path().join(".agents/skills/pdf/SKILL.md"),
+        app.path().join(".one-pi/agents/skills/pdf/SKILL.md"),
         "# PDF\n\nExtract text.\n",
     )
     .unwrap();
     fs::write(
-        app.path().join(".agents/skills/docx/SKILL.md"),
+        app.path().join(".one-pi/agents/skills/docx/SKILL.md"),
         "# DOCX\n\nEdit documents.\n",
     )
     .unwrap();
@@ -297,7 +297,7 @@ fn a_global_skill_moves_into_a_project() {
             Some(crate::agent_capabilities::normalize_project_path(&project_path).as_str())
         );
         assert!(!home.path().join("skills/review.md").exists());
-        let target = project.path().join(".agents/skills/review.md");
+        let target = project.path().join(".one-pi/agents/skills/review.md");
         assert_eq!(
             fs::read_to_string(&target).unwrap(),
             "---\nname: Review\ndescription: Check code\n---\n\nDo it.\n"
@@ -317,13 +317,13 @@ fn a_name_collision_rewrites_only_the_documents_name_line() {
     let project_path = project_dir(project.path());
     test_support::with_global_agents(home.path(), || {
         skill_home(home.path());
-        fs::create_dir_all(project.path().join(".agents/skills")).unwrap();
+        fs::create_dir_all(project.path().join(".one-pi/agents/skills")).unwrap();
         // Extra frontmatter and deliberate body formatting: a renaming move
         // must not reformat the document the user only asked to relocate.
         let original = "---\nname: Review\nlicense: MIT\n---\n\n## Step 1\n\n   indented\n";
         fs::write(home.path().join("skills/review.md"), original).unwrap();
         fs::write(
-            project.path().join(".agents/skills/review.md"),
+            project.path().join(".one-pi/agents/skills/review.md"),
             "---\nname: Review\n---\n\nProject copy\n",
         )
         .unwrap();
@@ -340,14 +340,14 @@ fn a_name_collision_rewrites_only_the_documents_name_line() {
         assert_eq!(moved.id, "review-2");
         assert_eq!(moved.name, "Review (2)");
         let document =
-            fs::read_to_string(project.path().join(".agents/skills/review-2.md")).unwrap();
+            fs::read_to_string(project.path().join(".one-pi/agents/skills/review-2.md")).unwrap();
         assert_eq!(
             document,
             "---\nname: Review (2)\nlicense: MIT\n---\n\n## Step 1\n\n   indented\n"
         );
         // The skill that was already there is untouched.
         assert_eq!(
-            fs::read_to_string(project.path().join(".agents/skills/review.md")).unwrap(),
+            fs::read_to_string(project.path().join(".one-pi/agents/skills/review.md")).unwrap(),
             "---\nname: Review\n---\n\nProject copy\n"
         );
     });
@@ -377,7 +377,7 @@ fn a_directory_skill_moves_with_its_resources() {
 
         assert_eq!(moved.id, "pdf");
         assert!(!source.exists());
-        let target = project.path().join(".agents/skills/pdf");
+        let target = project.path().join(".one-pi/agents/skills/pdf");
         assert_eq!(
             fs::read_to_string(target.join("SKILL.md")).unwrap(),
             "# PDF\n\nExtract text.\n"
@@ -398,9 +398,9 @@ fn a_renamed_directory_skill_keeps_its_resources() {
     let project_path = project_dir(project.path());
     test_support::with_global_agents(home.path(), || {
         skill_home(home.path());
-        fs::create_dir_all(project.path().join(".agents/skills/pdf")).unwrap();
+        fs::create_dir_all(project.path().join(".one-pi/agents/skills/pdf")).unwrap();
         fs::write(
-            project.path().join(".agents/skills/pdf/SKILL.md"),
+            project.path().join(".one-pi/agents/skills/pdf/SKILL.md"),
             "# PDF\n\nProject copy.\n",
         )
         .unwrap();
@@ -420,13 +420,13 @@ fn a_renamed_directory_skill_keeps_its_resources() {
 
         assert_eq!(moved.id, "pdf-2");
         assert!(!source.exists());
-        let target = project.path().join(".agents/skills/pdf-2");
+        let target = project.path().join(".one-pi/agents/skills/pdf-2");
         assert_eq!(
             fs::read_to_string(target.join("notes.txt")).unwrap(),
             "keep me"
         );
         assert_eq!(
-            fs::read_to_string(project.path().join(".agents/skills/pdf/SKILL.md")).unwrap(),
+            fs::read_to_string(project.path().join(".one-pi/agents/skills/pdf/SKILL.md")).unwrap(),
             "# PDF\n\nProject copy.\n"
         );
     });
@@ -456,7 +456,7 @@ fn a_disabled_project_skill_becomes_the_global_default() {
         assert_eq!(moved.level.as_deref(), Some("global"));
         assert!(!moved.enabled);
         assert!(home.path().join("skills/review.md").is_file());
-        assert!(!project.path().join(".agents/skills/review.md").exists());
+        assert!(!project.path().join(".one-pi/agents/skills/review.md").exists());
         // Off everywhere, because the document is off and its state is now
         // the global default rather than one project's leftover override.
         assert!(!registry.state.enabled(
@@ -476,12 +476,12 @@ fn a_skill_without_frontmatter_gains_a_name_when_it_has_to_rename() {
     let project_path = project_dir(project.path());
     test_support::with_global_agents(home.path(), || {
         skill_home(home.path());
-        fs::create_dir_all(project.path().join(".agents/skills")).unwrap();
+        fs::create_dir_all(project.path().join(".one-pi/agents/skills")).unwrap();
         // No frontmatter: the display name falls back to the file stem, so a
         // move that must rename has to open a block to carry the new name.
         fs::write(home.path().join("skills/review.md"), "# Review\n\nDo it.\n").unwrap();
         fs::write(
-            project.path().join(".agents/skills/review.md"),
+            project.path().join(".one-pi/agents/skills/review.md"),
             "---\nname: Review\n---\n\nProject copy\n",
         )
         .unwrap();
@@ -499,7 +499,7 @@ fn a_skill_without_frontmatter_gains_a_name_when_it_has_to_rename() {
         assert_eq!(moved.id, "review-2");
         assert_eq!(moved.name, "review (2)");
         assert_eq!(
-            fs::read_to_string(project.path().join(".agents/skills/review-2.md")).unwrap(),
+            fs::read_to_string(project.path().join(".one-pi/agents/skills/review-2.md")).unwrap(),
             "---\nname: review (2)\n---\n\n# Review\n\nDo it.\n"
         );
     });
@@ -557,7 +557,7 @@ fn a_chinese_named_skill_moves_without_hiding_the_other_levels_copy() {
     let project_path = project_dir(project.path());
     test_support::with_global_agents(home.path(), || {
         skill_home(home.path());
-        fs::create_dir_all(project.path().join(".agents/skills")).unwrap();
+        fs::create_dir_all(project.path().join(".one-pi/agents/skills")).unwrap();
         // Both names slug to nothing, so each document's id comes from its
         // file stem — while the renamed candidate `代码审查 (2)` slugs to
         // `2`, which is nothing like the stem the old move would have used.
@@ -567,7 +567,7 @@ fn a_chinese_named_skill_moves_without_hiding_the_other_levels_copy() {
         )
         .unwrap();
         fs::write(
-            project.path().join(".agents/skills/code-review.md"),
+            project.path().join(".one-pi/agents/skills/code-review.md"),
             "---\nname: 代码审查\n---\n\nProject copy.\n",
         )
         .unwrap();
@@ -585,13 +585,13 @@ fn a_chinese_named_skill_moves_without_hiding_the_other_levels_copy() {
         assert_eq!(moved.name, "代码审查 (2)");
         assert!(!home.path().join("skills/code-review.md").exists());
         assert_eq!(
-            fs::read_to_string(project.path().join(".agents/skills/2.md")).unwrap(),
+            fs::read_to_string(project.path().join(".one-pi/agents/skills/2.md")).unwrap(),
             "---\nname: 代码审查 (2)\n---\n\nGlobal copy.\n"
         );
         // The project's own copy is untouched and both documents are listed
         // under distinct ids and names.
         assert_eq!(
-            fs::read_to_string(project.path().join(".agents/skills/code-review.md")).unwrap(),
+            fs::read_to_string(project.path().join(".one-pi/agents/skills/code-review.md")).unwrap(),
             "---\nname: 代码审查\n---\n\nProject copy.\n"
         );
         let listed = registry
@@ -630,21 +630,21 @@ fn a_names_slug_is_not_used_when_that_id_belongs_to_another_document() {
     let project_path = project_dir(project.path());
     test_support::with_global_agents(home.path(), || {
         skill_home(home.path());
-        fs::create_dir_all(project.path().join(".agents/skills")).unwrap();
+        fs::create_dir_all(project.path().join(".one-pi/agents/skills")).unwrap();
         fs::write(
             home.path().join("skills/code-review.md"),
             "---\nname: 代码审查\n---\n\nGlobal copy.\n",
         )
         .unwrap();
         fs::write(
-            project.path().join(".agents/skills/code-review.md"),
+            project.path().join(".one-pi/agents/skills/code-review.md"),
             "---\nname: 代码审查\n---\n\nProject copy.\n",
         )
         .unwrap();
         // This document's id is exactly the slug the renamed candidate
         // `代码审查 (2)` would produce, so that candidate cannot be used.
         fs::write(
-            project.path().join(".agents/skills/2.md"),
+            project.path().join(".one-pi/agents/skills/2.md"),
             "---\nname: 2\n---\n\nTakes the id 2.\n",
         )
         .unwrap();
@@ -660,9 +660,9 @@ fn a_names_slug_is_not_used_when_that_id_belongs_to_another_document() {
 
         assert_eq!(moved.name, "代码审查 (3)");
         assert_eq!(moved.id, "3");
-        assert!(project.path().join(".agents/skills/3.md").is_file());
+        assert!(project.path().join(".one-pi/agents/skills/3.md").is_file());
         assert_eq!(
-            fs::read_to_string(project.path().join(".agents/skills/2.md")).unwrap(),
+            fs::read_to_string(project.path().join(".one-pi/agents/skills/2.md")).unwrap(),
             "---\nname: 2\n---\n\nTakes the id 2.\n"
         );
         let listed = registry

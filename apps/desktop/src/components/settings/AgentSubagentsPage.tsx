@@ -42,7 +42,7 @@ import {
   IconTrash,
 } from "../icons";
 import { TooltipButton } from "../ui";
-const GLOBAL_SUBAGENTS_PATH = "~/.agents/subagents";
+const GLOBAL_SUBAGENTS_PATH = "~/.one-pi/agents/subagents";
 
 type SubagentEditorState = {
   draft: SubagentDraft;

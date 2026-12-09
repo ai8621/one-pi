@@ -8,9 +8,9 @@ register(new URL("./helpers/ts-import-hooks.mjs", import.meta.url));
 const { createSessionLaunchRuntime } = await import("../electron/main/runtime/session-launch.ts");
 
 // Issue #542: pi CLI's SYSTEM.md / APPEND_SYSTEM.md must be discovered at
-// launch with pi's precedence (project .pi/ over ~/.pi/agent/) and reach the
+// launch with pi's precedence (project .one-pi/ over ~/.one-pi/agent/) and reach the
 // sidecar params that compose the system prompt. The global directory is the
-// developer's real ~/.pi/agent — the assertions are therefore relative to a
+// developer's real ~/.one-pi/agent — the assertions are therefore relative to a
 // recorded baseline, never to an empty home, so leftover files on a dev
 // machine do not fail the suite.
 const workspace = mkdtempSync(join(tmpdir(), "pi-csp-ws-"));
@@ -60,10 +60,10 @@ async function launchParams(runtime) {
   return launch.sidecarParams;
 }
 
-// The global (~/.pi/agent) precedence and per-kind independence are covered
+// The global (~/.one-pi/agent) precedence and per-kind independence are covered
 // against injectable directories in packages/agent-runtime/src/custom-system-prompt.test.ts;
 // this suite covers the real user path through the launch: files on disk in
-// <workspace>/.pi reach sidecarParams and win per kind, and removing them
+// <workspace>/.one-pi reach sidecarParams and win per kind, and removing them
 // reverts to whatever the global layer provides.
 test("launch discovers project custom system prompt files (issue #542)", async () => {
   const runtime = launchRuntime();
@@ -72,18 +72,18 @@ test("launch discovers project custom system prompt files (issue #542)", async (
   // global files — both are valid starting points for the assertions below.
   const baseline = (await launchParams(runtime)).customSystemPrompt;
 
-  // Project .pi/SYSTEM.md wins the replace kind over any global file.
-  mkdirSync(join(workspace, ".pi"), { recursive: true });
-  writeFileSync(join(workspace, ".pi", "SYSTEM.md"), "MARKER-PROJECT-PERSONA");
+  // Project .one-pi/SYSTEM.md wins the replace kind over any global file.
+  mkdirSync(join(workspace, ".one-pi"), { recursive: true });
+  writeFileSync(join(workspace, ".one-pi", "SYSTEM.md"), "MARKER-PROJECT-PERSONA");
   assert.equal((await launchParams(runtime)).customSystemPrompt?.replace, "MARKER-PROJECT-PERSONA");
 
-  // Project .pi/APPEND_SYSTEM.md wins the append kind independently.
-  writeFileSync(join(workspace, ".pi", "APPEND_SYSTEM.md"), "MARKER-PROJECT-APPEND");
+  // Project .one-pi/APPEND_SYSTEM.md wins the append kind independently.
+  writeFileSync(join(workspace, ".one-pi", "APPEND_SYSTEM.md"), "MARKER-PROJECT-APPEND");
   const both = (await launchParams(runtime)).customSystemPrompt;
   assert.equal(both?.replace, "MARKER-PROJECT-PERSONA");
   assert.equal(both?.append, "MARKER-PROJECT-APPEND");
 
   // Deleting the project files reverts the launch to the global-only state.
-  rmSync(join(workspace, ".pi"), { recursive: true, force: true });
+  rmSync(join(workspace, ".one-pi"), { recursive: true, force: true });
   assert.deepEqual((await launchParams(runtime)).customSystemPrompt, baseline);
 });

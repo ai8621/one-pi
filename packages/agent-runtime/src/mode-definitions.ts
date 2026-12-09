@@ -3,9 +3,9 @@
  *
  * Two sources, mirroring `subagent-definitions.ts`: the modes PI-Desktop
  * ships, inline as Markdown documents, and the user's global
- * `~/.pi/modes/<dir>/mode.md` documents, which Electron main reads and hands
+ * `~/.one-pi/modes/<dir>/mode.md` documents, which Electron main reads and hands
  * in. Workspaces never provide modes. A document in a builtin's own folder
- * (`~/.pi/modes/goal/mode.md`) overrides that builtin when it is valid and
+ * (`~/.one-pi/modes/goal/mode.md`) overrides that builtin when it is valid and
  * keeps the structure the builtin's Host semantics rely on; an invalid one
  * is reported and the shipped definition stays in effect. Any other document
  * that claims a builtin id is reported and never loaded.
@@ -353,7 +353,7 @@ export function loadModeDefinitions(options: { userDocuments: readonly UserModeD
       diagnostics.push({
         modeId: id,
         filePath,
-        errors: [`name: "${id}" is a builtin mode; edit it in ~/.pi/modes/${id}/mode.md or copy it under another name`],
+        errors: [`name: "${id}" is a builtin mode; edit it in ~/.one-pi/modes/${id}/mode.md or copy it under another name`],
         warnings: [],
       });
       continue;
@@ -395,7 +395,7 @@ export function loadModeDefinitions(options: { userDocuments: readonly UserModeD
 }
 
 /**
- * `~/.pi/modes/<builtin>/mode.yaml` (or the legacy `mode.md`): a valid
+ * `~/.one-pi/modes/<builtin>/mode.yaml` (or the legacy `mode.md`): a valid
  * document replaces the shipped definition; an invalid one is reported against
  * the builtin, which keeps running as shipped. Either way the entry records the
  * override file, so a broken override is visible as a diagnostic rather than

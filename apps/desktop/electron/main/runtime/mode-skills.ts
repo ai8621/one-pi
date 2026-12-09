@@ -43,7 +43,7 @@ const SCOPED_SKILL_ID_RE = /^mode:([a-z][a-z0-9-]{0,39})\/([a-z0-9][a-z0-9-]{0,6
  * The slice of the mode catalog this module needs.
  *
  * `skillsDirectory` resolves `<modeDir>/skills` and, in the real catalog,
- * rescans `~/.pi/modes` while doing so. That refresh is why this module always
+ * rescans `~/.one-pi/modes` while doing so. That refresh is why this module always
  * resolves the directory *before* reading `definition`: the other order would
  * answer with the bundle the catalog cached before the user's last edit, and a
  * skill switched off a moment ago would still be advertised.
@@ -138,7 +138,7 @@ async function isRealEntry(path: string): Promise<"file" | "dir" | null> {
  * `lstat` reports the link itself, so a junctioned mode directory — which would
  * make "inside the mode" mean an unrelated tree — and a linked `skills/` folder
  * are refused before anything below them is read. Ancestors are not checked:
- * `~/.pi/modes` may legitimately sit under a linked home, and this boundary is
+ * `~/.one-pi/modes` may legitimately sit under a linked home, and this boundary is
  * the mode directory, not the filesystem above it.
  */
 async function isRealModeTree(modeDir: string, skillsDir: string): Promise<boolean> {
@@ -270,7 +270,7 @@ export async function discoverModeSkills(skillsDir: string): Promise<DiscoveredM
 
 /**
  * The mode's own policy for private skills, read in the one order that is
- * fresh: resolving the directory rescans `~/.pi/modes`, so the definition read
+ * fresh: resolving the directory rescans `~/.one-pi/modes`, so the definition read
  * right after it carries the switches the user just saved. Reading the
  * definition first would answer from the catalog cached before that edit and
  * advertise a skill that was switched off a moment ago.

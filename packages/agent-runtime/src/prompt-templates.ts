@@ -4,14 +4,15 @@
  * removed pi-agent-core harness exports while preserving pi's file and argument
  * conventions.
  *
- * Discovery: `<workspace>/.pi/prompts/*.md` (project) and
- * `~/.pi/agent/prompts/*.md` (user-global); project wins name conflicts.
+ * Discovery: `<workspace>/.one-pi/prompts/*.md` (project) and
+ * `~/.one-pi/agent/prompts/*.md` (user-global); project wins name conflicts.
  */
 
 import { lstat, readFile, readdir, realpath } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parse } from "yaml";
+import { onePiAgentDir, onePiProjectRoot } from "./one-pi-home.js";
 
 export type ComposerTemplateSource = "project" | "user";
 
@@ -68,8 +69,8 @@ export function composerTemplateDirs(
   workspaceRoot: string | null | undefined,
 ): ComposerTemplateDirs {
   return {
-    ...(workspaceRoot ? { project: join(workspaceRoot, ".pi", "prompts") } : {}),
-    user: join(homedir(), ".pi", "agent", "prompts"),
+    ...(workspaceRoot ? { project: join(onePiProjectRoot(workspaceRoot), "prompts") } : {}),
+    user: join(onePiAgentDir(), "prompts"),
   };
 }
 

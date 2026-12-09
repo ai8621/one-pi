@@ -37,7 +37,7 @@ const SUBAGENT_KIND: &str = "subagents";
 /// (`<data-dir>/agent-capabilities/subagent-builtins.json`).
 ///
 /// The builtins are constant documents inside agent-runtime, not files in
-/// `~/.agents/subagents`, so the directory scan that `list()` performs can
+/// `~/.one-pi/agents/subagents`, so the directory scan that `list()` performs can
 /// never see their handles. That scan also `prune`s state for records it no
 /// longer finds, which would delete every builtin entry as an orphan on the
 /// first listing. A separate kind keeps the two catalogs apart, and because a

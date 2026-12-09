@@ -141,7 +141,7 @@ handle(IPC.invoke.mcpList, async (query: Partial<AgentCapabilityQuery> = {}) => 
   );
 
   /**
-   * Move a server between the global and a project's `.agents/servers`.
+   * Move a server between the global and a project's `.one-pi/agents/servers`.
    *
    * Ownership changes, so both levels change: the project runtime is rebuilt and
    * the renderer is told which id the server ended up under, because a move into

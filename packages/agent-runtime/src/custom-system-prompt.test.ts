@@ -109,7 +109,7 @@ describe("customSystemPromptDirs", () => {
     expect(customSystemPromptDirs("  ").project).toBeUndefined();
   });
 
-  it("points the project dir at <workspace>/.pi", () => {
-    expect(customSystemPromptDirs("/w").project).toBe(join("/w", ".pi"));
+  it("points the project dir at <workspace>/.one-pi", () => {
+    expect(customSystemPromptDirs("/w").project).toBe(join("/w", ".one-pi"));
   });
 });

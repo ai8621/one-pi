@@ -159,7 +159,7 @@ describe("loadInstructionChain", () => {
 
     await expect(loadInstructionChain(root, undefined, globalPath)).resolves.toEqual({
       entries: [
-        { source: "~/.pi/agent/AGENTS.md", content: "Use global conventions." },
+        { source: "~/.one-pi/agent/AGENTS.md", content: "Use global conventions." },
         { source: "AGENTS.md", content: "Use project conventions." },
       ],
     });
@@ -175,7 +175,7 @@ describe("loadInstructionChain", () => {
       loadInstructionChain(root, join(root, "..", "outside", "attached.txt"), globalPath),
     ).resolves.toEqual({
       entries: [
-        { source: "~/.pi/agent/AGENTS.md", content: "Use global conventions." },
+        { source: "~/.one-pi/agent/AGENTS.md", content: "Use global conventions." },
         { source: "AGENTS.md", content: "Use project conventions." },
       ],
     });
@@ -189,7 +189,7 @@ describe("loadInstructionChain", () => {
 
     await expect(loadInstructionChain(root, undefined, globalPath)).resolves.toEqual({
       entries: [
-        { source: "~/.pi/agent/AGENTS.md", content: "a".repeat(32 * 1024) },
+        { source: "~/.one-pi/agent/AGENTS.md", content: "a".repeat(32 * 1024) },
         { source: "AGENTS.md", content: "p".repeat(32 * 1024) },
       ],
     });
@@ -204,8 +204,8 @@ describe("loadInstructionChain", () => {
     await expect(loadInstructionChain(root, undefined, globalPath)).resolves.toEqual({
       entries: [
         {
-          source: "~/.pi/agent/AGENTS.md",
-          content: `${"a".repeat(32 * 1024)}\n\n[PI-Desktop truncated ~/.pi/agent/AGENTS.md: loaded the first 32768 of 65536 bytes; the rest of this file is not in context.]`,
+          source: "~/.one-pi/agent/AGENTS.md",
+          content: `${"a".repeat(32 * 1024)}\n\n[PI-Desktop truncated ~/.one-pi/agent/AGENTS.md: loaded the first 32768 of 65536 bytes; the rest of this file is not in context.]`,
         },
         { source: "AGENTS.md", content: "Use project conventions." },
       ],

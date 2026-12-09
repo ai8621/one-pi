@@ -309,7 +309,7 @@ export function registerSkillsIpc({
   );
 
   /**
-   * Move a skill between the global and a project's `.agents/skills`.
+   * Move a skill between the global and a project's `.one-pi/agents/skills`.
    *
    * Ownership changes, so both levels change; the response carries the id the
    * skill ended up under, because a move into an occupied destination renames it.

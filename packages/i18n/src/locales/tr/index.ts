@@ -994,7 +994,7 @@ export const tr = {
       saving: "Kaydediliyor…",
       saved: "Mod kaydedildi",
       source: "Tanım kaynağı",
-      builtinHint: "Kaydetmek sürümünüzü ~/.pi/modes/{{id}}/mode.md dosyasına yazar ve yerleşik modun yerini alır. Varsayılana dön bu dosyayı siler.",
+      builtinHint: "Kaydetmek sürümünüzü ~/.one-pi/modes/{{id}}/mode.md dosyasına yazar ve yerleşik modun yerini alır. Varsayılana dön bu dosyayı siler.",
       customized: "Özelleştirildi",
       restore: "Varsayılana dön",
       restoreConfirm: "Geri yüklemek için tekrar tıklayın",

@@ -50,7 +50,7 @@ pub struct McpServerRecord {
     pub updated_at: String,
 }
 
-/// JSON stored in `.agents/servers/<id>.json`. Activation fields never enter
+/// JSON stored in `.one-pi/agents/servers/<id>.json`. Activation fields never enter
 /// this file; they belong to the application-local capability state.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]

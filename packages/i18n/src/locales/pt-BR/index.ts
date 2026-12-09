@@ -985,7 +985,7 @@ export const ptBR = {
       saving: "Salvando…",
       saved: "Modo salvo",
       source: "Código da definição",
-      builtinHint: "Salvar grava sua versão em ~/.pi/modes/{{id}}/mode.md, que substitui o modo integrado. Restaurar padrão exclui esse arquivo.",
+      builtinHint: "Salvar grava sua versão em ~/.one-pi/modes/{{id}}/mode.md, que substitui o modo integrado. Restaurar padrão exclui esse arquivo.",
       customized: "Personalizado",
       restore: "Restaurar padrão",
       restoreConfirm: "Clique novamente para restaurar",
